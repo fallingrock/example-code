@@ -17,6 +17,9 @@ dcl-s cnt int(10);
 
 inititalize();
 
+// Filter the contents of the inputStruct array and copy entries that are qualified by the arrayPopulateFilter
+// procedure into the outputStruct array.
+// The number of entries copied will be returned and assigned to outputStructCount
 outputStructCount = filterArray(%addr(inputStruct)
                              :inputStructLen
                              :%size(inputStruct)
@@ -28,6 +31,8 @@ for cnt = 1 to outputStructCount;
   dsply ('outputStruct(' + %trim(%char(cnt)) + ') = ' + outputStruct(cnt).field1);
 endfor;
 
+// Count the contents of the inputStruct array that are qualified by the arrayPopulateFilter.
+// The number of entries that qualify will be returned and assigned to outputStructCount
 outputStructCount = countArray(%addr(inputStruct)
                              :inputStructLen
                              :%size(inputStruct)
@@ -38,6 +43,14 @@ dsply ('array count: length = ' + %char(outputStructCount));
 
 *inlr = *on;
 
+//
+// Example of a array filter.
+// It takes a pointer to the specific array entry and will return an indicator
+// Handling the array entry is entirely up to the logic in the procedure.
+//
+// In this case, it's checking the value of 'field1' in the struct1_t data structure.
+// If field1 is greater than 'E', the filter returns true. Otherwise false.
+//
 dcl-proc arrayPopulateFilter;
   dcl-pi *n ind;
     pStructAddr pointer value;
@@ -48,6 +61,11 @@ dcl-proc arrayPopulateFilter;
   return (struct.field1 > 'E');
 end-proc;
 
+//
+// Another example of a array filter.
+// In this case, it's checking the value of 'field2' in the struct1_t data structure.
+// If field1 is less than 90, the filter returns true. Otherwise false.
+//
 dcl-proc arrayCountFilter;
   dcl-pi *n ind;
     pStructAddr pointer value;
