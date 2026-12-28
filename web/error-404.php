@@ -75,10 +75,18 @@
             }
 
             function invalidKey() {
-                $('#message').text('Function key not allowed.');
+                const messageElement = $('#message');
+                if (messageElement.text() !== '') {
+                    console.log('Message already displayed');
+                    return;
+                }
+
+                messageElement.text('Function key not allowed.');
+                console.log('Message displayed');
                 setTimeout(() => {
                     // clear message after 5 seconds
-                    $('#message').text('');
+                    messageElement.text('');
+                    console.log('Message cleared');
                 }, 5000);
             }
 
