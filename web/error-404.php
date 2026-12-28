@@ -1,7 +1,9 @@
-<!DOCTYPE HTML PUBLIC '-//IETF//DTD HTML 2.0//EN'>
-<HTML lang="en">
+<!DOCTYPE html>
+<html lang='en'>
 <HEAD>
     <TITLE>CPFA0A9 - Object not found</TITLE>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
     <style>
         a {
             color: #7790F0
@@ -23,14 +25,27 @@
         .white {
             color: white;
         }
+
+        .bgblack {
+            background-color: black;
+        }
+
+        table {
+            margin-left: auto;
+            margin-right: auto;
+            border: 5px solid grey;
+            border-collapse: collapse;
+
+        }
     </style>
     <script src='https://code.jquery.com/jquery-4.1.0.min.js'></script>
     <script>
         $(function () {
-            $('.requestedPath').text(window.location.pathname);
+            const filename = window.location.pathname.split('/').pop();
+            $('.requestedPath').text(filename);
 
+            // populate locale correct date & time
             const now = new Date();
-
             const userLanguage = navigator.language;
             const date = now.toLocaleDateString(userLanguage, {
                 year: '2-digit',
@@ -47,6 +62,65 @@
 
             $('#displayDate').text(date);
             $('#displayTime').text(time);
+
+            const searchUrl = 'https://archive.midrange.com/search-all';
+
+            function handleExit() {
+                if (history.length > 1) {
+                    history.back();
+                } else {
+                    console.log('No history');
+                    window.location.href = searchUrl;
+                }
+            }
+
+            function invalidKey() {
+                $('#message').text('Function key not allowed.');
+                setTimeout(() => {
+                    // clear message after 5 seconds
+                    $('#message').text('');
+                }, 5000);
+            }
+
+            const actions = {
+                Enter: () => window.location.href = searchUrl,
+                F3: handleExit,
+                F6: () => window.print(),
+                F12: handleExit
+            };
+
+            // Handle keyboard shortcuts
+            $(document).on('keydown', event => {
+                if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) {
+                    return;
+                }
+
+                const action = actions[event.key];
+
+                if (typeof action === 'function') {
+                    event.preventDefault();
+
+                    if (!event.originalEvent.repeat) {
+                        console.log('Executing action:', event.key);
+                        action();
+                    }
+                } else {
+                    invalidKey();
+                }
+            });
+
+            // Handle mouse clicks
+            $('#f3, #print, #f12').on('click', event => {
+                event.preventDefault();
+
+                const keys = {
+                    f3: 'F3',
+                    print: 'F6',
+                    f12: 'F12'
+                };
+
+                actions[keys[this.id]]();
+            });
         })
     </script>
 
@@ -54,9 +128,9 @@
 <BODY style="font-family: monospace; font-size: 12pt">
 <noscript>This page requires JavsScript for the full experience</noscript>
 <br/>
-<table border="1" align="center">
+<table>
     <tr>
-        <td bgcolor="black">
+        <td class="bgblack">
 <pre><span class="white">                         Additional Message Information</span>
 <span class="green"">
  Message ID . . . . . . :   CPFA0A9       Severity . . . . . . . :   40
@@ -79,11 +153,12 @@
 
 <span class="white">                                                                         Bottom </span>
 
- <a class='blue' href="https://archive.midrange.com/search-all/index.htm">Press Enter to continue.</a>
+ <a class='blue' href="https://archive.midrange.com/search-all">Press Enter to continue.</a>
 
- <span class='blue'><a href="/">F3=Exit</a>   <a href="javascript:window.print();">F6=Print</a>  F9=Display message details
- F10=Display messages in job log   <a href='/'>F12=Cancel</a>   F21=Select assistance level</span>
-                                                                                </pre>
+ <span class='blue'><a id="f3" href="#">F3=Exit</a>   <a id="print" href="#">F6=Print</a>  F9=Display message details
+ F10=Display messages in job log   <a id="f12" href='#'>F12=Cancel</a>   F21=Select assistance level</span>
+ <span class="white" id="message"></span>
+</pre>
         </td>
     </tr>
 </table>
