@@ -1,10 +1,16 @@
+<!-- This is the 404 page for the midrange.com mailing list archives -->
 <!DOCTYPE html>
 <html lang='en'>
-<HEAD>
-    <TITLE>CPFA0A9 - Object not found</TITLE>
+<head>
+    <title>CPFA0A9 - Object not found</title>
     <meta charset='UTF-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
     <style>
+        body {
+            font-family: monospace;
+            font-size: 12pt
+        }
+
         a {
             color: #7790F0
         }
@@ -14,12 +20,23 @@
             text-decoration: underline;
         }
 
+        .functionKeys {
+            color: #7790F0;
+        }
         .blue {
             color: #7790F0;
         }
 
         .green {
             color: lime;
+        }
+
+        .errorMsg {
+            color: white;
+        }
+
+        .title {
+            color: white;
         }
 
         .white {
@@ -118,10 +135,11 @@
             });
 
             // Handle mouse clicks
-            $('#f3, #print, #f12').on('click', event => {
+            $('#f3, #print, #f12, #enter').on('click', event => {
                 event.preventDefault();
 
                 const keys = {
+                    enter: 'Enter',
                     f3: 'F3',
                     print: 'F6',
                     f12: 'F12'
@@ -132,22 +150,23 @@
         })
     </script>
 
-</HEAD>
-<BODY style="font-family: monospace; font-size: 12pt">
+</head>
+<body>
 <noscript>This page requires JavsScript for the full experience</noscript>
 <br/>
 <table>
     <tr>
         <td class="bgblack">
-<pre><span class="white">                         Additional Message Information</span>
-<span class="green"">
+<pre><span class="title">                         Additional Message Information</span>
+<span class="green">
  Message ID . . . . . . :   CPFA0A9       Severity . . . . . . . :   40
  Message type . . . . . :   Escape
- Date sent  . . . . . . :   <span id="displayDate"></span>      Time sent  . . . . . . :   <span id="displayTime"></span>
+ Date sent  . . . . . . :   <span id="displayDate">01/01/00</span>      Time sent  . . . . . . :   <span
+            id="displayTime">01:01:01</span>
 
- Message . . . . :   Object not found.  Object is <span class='requestedPath'></span>.
- Cause . . . . . :   Object <span class='requestedPath'></span>, or a directory in the object path,
-   could not be found, or its type cannot be resolved by this function.
+ Message . . . . :   Object not found.  Object is <span class='requestedPath'>/the/file/you/requested</span>.
+ Cause . . . . . :   Object <span class='requestedPath'>/the/file/you/requested</span>, or a directory in the object
+    path, could not be found, or its type cannot be resolved by this function.
  Recovery  . . . :   Correct the name or specify an object of the correct type.
    To determine if the object exists, use the  Work with Object Links (WRKLNK)
    command. If the name exists, check the type of the object. If the name
@@ -161,11 +180,11 @@
 
 <span class="white">                                                                         Bottom </span>
 
- <a class='blue' href="https://archive.midrange.com/search-all">Press Enter to continue.</a>
+ <a class='blue' id='enter' href="#">Press Enter to continue.</a>
 
- <span class='blue'><a id="f3" href="#">F3=Exit</a>   <a id="print" href="#">F6=Print</a>  F9=Display message details
+ <span class='functionKeys'><a id="f3" href="#">F3=Exit</a>   <a id="print" href="#">F6=Print</a>  F9=Display message details
  F10=Display messages in job log   <a id="f12" href='#'>F12=Cancel</a>   F21=Select assistance level</span>
- <span class="white" id="message"></span>
+ <span class="errorMsg" id="message"></span>
 </pre>
         </td>
     </tr>
